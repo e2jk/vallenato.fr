@@ -508,9 +508,9 @@ cryptography==51.0.0 \
     --hash=sha256:fcaa9b98387a833007393c001d9700111350e923585c791f2bf49d3fe666981c \
     --hash=sha256:fd40a5dd73f51d1e9ffb9dde628ea03390b184ab13189cd48f1c97299ae9f9be \
     --hash=sha256:febadd893784b9d2039eeda1454424775927a5b0b0615f9230c0b0fda08405ca
-google-api-core==2.44.0 \
-    --hash=sha256:5ab9a396965c1227d7dea4581e562b7018aa2bca96d2de0be5eb70dc9c8ab3a1 \
-    --hash=sha256:8cb9ad8af28de9bc75121686d69b697ce0937e21fad2ad80c9a7e89f22b26e1f
+google-api-core==2.45.0 \
+    --hash=sha256:9dd9d05baaa141d95a09eb99b30922fd8de5e43c2a9531cf4b501d1201339188 \
+    --hash=sha256:d965b90fc29e1f8cd84a6e4af2154fd008dd6d74b5fd322e02c6b858cfcac355
 google-api-python-client==2.202.0 \
     --hash=sha256:aaa90064c9bb642ff1d065b22ca8958a2cb6e345909cefe70d0e5452fc50e08b \
     --hash=sha256:ae126c8e91f43c331e23dbd83bc4a8075699dd48089cebc7295f6ab2f5850fc5
