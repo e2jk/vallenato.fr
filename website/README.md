@@ -12,6 +12,18 @@ El Vallenatero Francés
 
 Run `$ python3 -m http.server 8000 --bind 127.0.0.1` in the `website/src` folder
 
+### Check local playback navigation
+
+Open each URL, click **Home** or the site title, then click **Aprender**.
+No video files are needed for this check.
+
+| Start | Home | Back to Aprender |
+| --- | --- | --- |
+| `/aprender/?local=1` | `/?local=1` | `/aprender/?local=1` |
+| `/aprender/?p=1&editar=1&local=1` | `/?local=1` | `/aprender/?local=1` |
+| `/aprender/?editar=1` | `/` | `/aprender/` |
+| `/aprender/` | `/` | `/aprender/` |
+
 ## Create the Docker image and publish it to Docker Hub
 
 Run:

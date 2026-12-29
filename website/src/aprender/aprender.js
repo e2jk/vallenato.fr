@@ -62,6 +62,11 @@ function main(){
       show_tutorial_page(new_tutorial);
     }
   }
+
+  // Check after opening a new tutorial, which sets local mode above.
+  if (null !== getURLParameter("local")) {
+    $("#home-brand-link, #home-link").attr("href", "/?local=1");
+  }
 }
 
 function sortTutorialesByAuthor(a, b) {

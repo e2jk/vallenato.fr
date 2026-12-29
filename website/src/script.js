@@ -16,6 +16,12 @@ function main(){
   // Populate the map and the list on the right side
   populateMapAndList(mymap);
 
+  // Keep local playback enabled when returning to the tutorials.
+  if (new URLSearchParams(window.location.search).get("local")) {
+    $("#home-brand-link, #home-link").attr("href", "/?local=1");
+    $("#aprender-link").attr("href", "/aprender/?local=1");
+  }
+
   // Set up click handler for all the links on the page
   $("a").click(function(e) {
     // All links, except /aprender and the YouTube channel link
@@ -163,8 +169,7 @@ function check_valid_slug() {
 }
 
 function update_history_for_home() {
-  // Update the URL for that location
-  history.pushState({"type": "home"}, "Vallenato.fr", "/");
+  history.pushState({"type": "home"}, "Vallenato.fr", document.getElementById("home-link").href);
 }
 
 function navigate_to_location(loc) {
