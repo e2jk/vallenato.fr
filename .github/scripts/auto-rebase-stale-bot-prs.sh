@@ -79,9 +79,12 @@ is_renovate() {
 }
 
 echo "Listing open PRs against master..."
-prs_json=$(gh pr list --state open --base master --limit 100 --json number,author,mergeStateStatus,labels,headRefName)
+# Fork PRs are dropped up front: branches are matched by name below, and a
+# fork can name its branch `ship` or `renovate/*` too.
+prs_json=$(gh pr list --state open --base master --limit 100 --json number,author,mergeStateStatus,labels,headRefName,isCrossRepository \
+  --jq 'map(select(.isCrossRepository == false))')
 pr_count=$(echo "$prs_json" | jq 'length')
-echo "Found $pr_count open PR(s) targeting master."
+echo "Found $pr_count open PR(s) from this repo targeting master."
 echo
 
 # Before looking at staleness at all: recover a pull_request CI run for a

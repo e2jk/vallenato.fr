@@ -27,9 +27,12 @@ permissions: read-all  # zizmor: ignore[excessive-permissions] intentional: work
 # — shares one 'bot-pipeline' lane for the ENTIRE run, so at most one publish
 # pipeline is ever in flight. Queues (cancel-in-progress: false) rather than
 # cancels. Adapted from OpenHangar's ci.yml concurrency design.
+# Branch names are only trusted for PRs from this repo itself: a fork can
+# call its branch `ship` or `renovate/*` too, hence the head.repo checks
+# here and wherever else head_ref is used.
 concurrency:
-  group: ${{ (github.event_name == 'pull_request' && (github.head_ref == 'ship' || startsWith(github.head_ref, 'renovate/'))) && 'bot-pipeline' || format('{0}-{1}', github.event_name, github.ref) }}
-  cancel-in-progress: ${{ !(github.event_name == 'pull_request' && (github.head_ref == 'ship' || startsWith(github.head_ref, 'renovate/'))) }}
+  group: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'ship' || startsWith(github.head_ref, 'renovate/'))) && 'bot-pipeline' || format('{0}-{1}', github.event_name, github.ref) }}
+  cancel-in-progress: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'ship' || startsWith(github.head_ref, 'renovate/'))) }}
 
 jobs:
   lint-and-test:
@@ -126,7 +129,7 @@ jobs:
         # (duplicated here rather than depended-on, for the same
         # no-needs-dependency reason as this job's own if: above).
         if: |
-          startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'pull_request' && (github.head_ref == 'ship' || startsWith(github.head_ref, 'renovate/'))) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
+          startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'ship' || startsWith(github.head_ref, 'renovate/'))) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: pages-content
@@ -273,6 +276,7 @@ jobs:
         id: compute
         env:
           HEAD_REF: ${{ github.head_ref }}
+          IS_OWN_BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -295,6 +299,10 @@ jobs:
               fi
               ;;
             pull_request)
+              # A fork's PR never publishes, whatever its branch is called.
+              if [ "${IS_OWN_BRANCH}" != "true" ]; then
+                HEAD_REF=""
+              fi
               case "${HEAD_REF}" in
                 ship|renovate/*)
                   # A routine Renovate update doesn't publish at all: several

@@ -72,10 +72,19 @@ jobs:
           body=$(printf 'Auto-opened from `ship` — will merge once CI passes.\n\n## Commits\n\n'
                  printf '%s\n' "$subjects" | sed 's/^/- /')
 
-          pr_number=$(gh pr list --head ship --base master --state open --json number --jq '.[0].number // empty')
+          # `gh pr list --head` matches on branch name only, so it also returns
+          # PRs from a fork's own `ship` branch. Only ever pick this repo's:
+          # auto-merge must never be armed on an outsider's PR.
+          find_ship_pr() {
+            gh pr list --head ship --base master --state open --limit 1000 \
+              --json number,isCrossRepository \
+              --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty'
+          }
+
+          pr_number=$(find_ship_pr)
           if [ -z "$pr_number" ]; then
             gh pr create --base master --head ship --title "$title" --body "$body"
-            pr_number=$(gh pr list --head ship --base master --state open --json number --jq '.[0].number')
+            pr_number=$(find_ship_pr)
           else
             gh pr edit "$pr_number" --title "$title" --body "$body"
           fi
