@@ -514,9 +514,9 @@ google-api-core==2.46.2 \
 google-api-python-client==2.204.1 \
     --hash=sha256:26012074fbe9191b93f910d57083be17dfa9ba9a7da6382466058a3e175873a1 \
     --hash=sha256:3ceead4353da46a8f9ee8b72e8685a548e9def14ccb4bb98b53d5f869c2f2391
-google-auth==2.63.6 \
-    --hash=sha256:726e51026e783101621746efabc8331ab2bf5551dd752e18f9f3af5f7e1a694f \
-    --hash=sha256:c42e7b4d62e15881fd41c222faa23b282c50b49814402c06f1dbe19619505606
+google-auth==2.63.7 \
+    --hash=sha256:98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944 \
+    --hash=sha256:f16b9bebc3ce358cbc1196d2ce052c8aad0742a0ab869ec07f85de586abb6058
 google-auth-httplib2==0.4.4 \
     --hash=sha256:b931de392c20cfaa351cd789274922bd8cdc001e0e9e96de31b39d71347f8e16 \
     --hash=sha256:bbe5d7b2401bb3a4017f4720e1e91bd273ab9a2bb60b84e65edbc0de127852da
